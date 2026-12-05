@@ -1,0 +1,10 @@
+API vs Documentation Discrepancies (restful-booker):
+
+1. Invalid Login Status Code (200 OK instead of 401/400):
+   POST /auth with invalid credentials returns 200 OK with {"reason": "Bad credentials"} instead of an HTTP error status code.
+
+2. Unauthorized Access Status (403 Forbidden instead of 401 Unauthorized):
+   Requests to protected endpoints (PUT / DELETE booking) without a valid token return 403 Forbidden.
+
+3. Missing Input Validation (500 on empty body & 200 OK on reversed dates):
+   Sending an empty body {} returns 500 Internal Server Error instead of 400 Bad Request, and checkout date earlier than checkin date returns 200 OK.
